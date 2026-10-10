@@ -125,7 +125,7 @@ public class FitOutMenu extends AbstractContainerMenu {
                 return switch (index) {
                     case SPEED -> percent(with.topSpeed() / bare.topSpeed());
                     case FUEL -> percent(sp.fuelRate(f) / Math.max(1e-9, sp.fuelRate(Fitting.NONE)));
-                    case WEAR -> percent(sp.durability(Fitting.NONE) / sp.durability(f));
+                    case WEAR -> percent(sub.wearShare());
                     case SPOOL -> percent(with.spoolTicks() / bare.spoolTicks());
                     case INSTRUMENTS -> f.instruments() ? 1 : 0;
                     default -> 0;

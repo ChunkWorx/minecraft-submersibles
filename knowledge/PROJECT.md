@@ -21,6 +21,17 @@ is `knowledge/sources/nfx-handoff-2026-10-07.md`; the approved plan is
 `~/.claude/plans/peppy-scribbling-lollipop.md`. Decisions: D-0001 (diving), D-0002 (the fit-out),
 D-0003 (torpedoes).
 
+## 1.1.0 — built and gated 2026-10-10, unreleased (durability is Vanilla Wheels'; its own tab)
+
+- A submarine's durability is its Vanilla Wheels profile's `durability` (that protocol's D-0034),
+  scaled by the fit-out as before (`Submarine.durability()` overrides the hook); the `properties`
+  field is gone, and Vanilla Wheels now divides every blow, so `Submarine.hurt` no longer does (it
+  would divide twice). Crashes are still divided here. The Explorer (4) and the Scout (1.5) moved
+  their numbers into their vehicle profiles unchanged.
+- Its own creative tab: the submarines, their chassis, the Torpedo Tube and the Torpedo.
+- Gate: the release gate (2026-10-10, `clean build --no-build-cache`) green with 28 JUnit, 23 gametests and the booth's 16 checks. Mutations: the fit-out without the profile's durability, and a
+  second division in `hurt`, each failed `aBlowIsDividedByTheProfilesDurabilityAndTheFitOuts`.
+
 ## Status: 1.0.0 released 2026-10-08 in pack 1.78.0
 
 - **Released** on Rusty's go ("Release the submarine batch"), with Vanilla Wheels 1.13.0, the Explorer

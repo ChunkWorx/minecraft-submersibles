@@ -11,10 +11,13 @@ repair, and the Mechanic Lift) that dives. This mod owns:
 
 Submarine mods ship data and assets only.
 
-**1.0.0** is released (pack 1.78.0). It needs Vanilla Wheels 1.13.0 (its D-0031: the hull, the
-crash judging and the up/down/get-out keys a body that moves in three dimensions shares).
+**1.0.0** is released (pack 1.78.0). **1.1.0** (unreleased) needs Vanilla Wheels 1.14.0 (its
+D-0031: the hull, the crash judging and the up/down/get-out keys a body that moves in three
+dimensions shares; its D-0034: a profile's durability).
 
-It ships two things of its own: the **Torpedo Tube** and the **Torpedo**.
+It ships two things of its own: the **Torpedo Tube** and the **Torpedo**. Since 1.1.0 they and
+every submarine, with its chassis, have a creative tab of their own, **Submersibles**; Vanilla
+Wheels' tab keeps the ground vehicles.
 
 ## Diving
 
@@ -48,6 +51,9 @@ Wheels in Controls).
   the surface. Set down again broken, it floats where it is put until it is repaired (D-0004).
 - **Crashes wear it:** hitting rock or the seabed faster than a slow bump, at the profile's
   `crash` speeds (by default 0.15 blocks a tick is safe, 0.8 a wreck), divided by its durability.
+- **Blows wear it** as they wear every Vanilla Wheels vehicle, divided by its durability: its
+  Vanilla Wheels profile's `durability` (that protocol's D-0034; here until 1.1.0), which a fitted
+  upgrade scales by Immersive Aircraft's rule (Hull Reinforcement doubles it).
   It slides along the seabed or under an overhang rather than sticking (its hull is met axis by
   axis).
 - **Currents** push it, unless a gyroscope is fitted.
@@ -100,7 +106,8 @@ The Torpedo Tube is the weapon (Immersive Aircraft's cannot mount on a Vanilla W
 A submarine is two files of the same id, beside its mesh, texture and lang:
 
 - `data/<ns>/vanillawheels/vehicle/<name>.json`: Vanilla Wheels' profile. Seats (the driver
-  first), `engine`, `fuel`, `storage` (the hold), `headlights`, `paint`, `glass`, `camera`.
+  first), `engine`, `fuel`, `storage` (the hold), `headlights`, `paint`, `glass`, `camera`,
+  `durability` (what blows and crashes are divided by; since 1.1.0 here, not in `properties`).
   `wheels` with `"drawn": false` are where the keel rests when beached.
 - `data/<ns>/submersibles/submarine/<name>.json`, how it dives:
 
@@ -113,7 +120,6 @@ A submarine is two files of the same id, beside its mesh, texture and lang:
     "yawSpeed": 2.5,               // degrees a tick
     "acceleration": 1.0,           // the spool's speed
     "fuel": 1.0,                   // ticks of fuel a working tick burns
-    "durability": 1.0,             // wear is divided by it
     "stabilizer": 0.1,             // the share of the way its tilt eases a tick
     "wind": 1.0                    // the share of a current that pushes it
   },

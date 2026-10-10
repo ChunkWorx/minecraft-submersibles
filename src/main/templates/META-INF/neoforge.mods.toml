@@ -37,6 +37,6 @@ one copy.
 [[dependencies.${mod_id}]]
     modId="vanillawheels"
     type="required"
-    versionRange="[1.13.0,2.0)"
+    versionRange="[1.14.0,2.0)"
     ordering="AFTER"
     side="BOTH"

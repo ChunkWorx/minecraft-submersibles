@@ -377,21 +377,26 @@ public class Submarine extends Vehicle {
     @Override
     protected void crashed(int wear) {
         SubmarineProfile sp = submarine();
-        int scaled = sp == null ? wear : (int) Math.round(wear / sp.durability(fitting()));
+        int scaled = sp == null ? wear : (int) Math.round(wear / durability());
         if (scaled > 0 && !isRemoved()) {
             level().playSound(null, getX(), getY(), getZ(), SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 0.5f, 0.45f);
         }
         super.crashed(scaled);
     }
 
-    /** effects: a blow, a mob, a torpedo or a fire wears it divided by its durability; a player's own blow is still a knock (Vanilla Wheels' D-0025) */
+    /**
+     * effects: returns what a blow or a crash is divided by: the Vanilla Wheels profile's durability
+     * (that protocol divides every blow by it, its D-0034), scaled by the fit-out's as Immersive
+     * Aircraft scales it (Hull Reinforcement doubles it), never under a tenth
+     */
     @Override
-    public boolean hurt(DamageSource source, float amount) {
-        SubmarineProfile sp = submarine();
-        if (sp == null || (source.isDirect() && source.getEntity() instanceof Player)) {
-            return super.hurt(source, amount);
-        }
-        return super.hurt(source, (float) (amount / sp.durability(fitting())));
+    protected double durability() {
+        return Math.max(0.1, super.durability() * fitting().total(Fitting.DURABILITY));
+    }
+
+    /** effects: returns the share of a bare hull's wear a blow costs it as fitted: the fit-out's readout */
+    public double wearShare() {
+        return super.durability() / durability();
     }
 
     /** effects: a wreck under water comes up first: until the surface, nothing is destroyed (a /kill excepted); its crew rides it up */

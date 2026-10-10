@@ -18,9 +18,14 @@
 package com.chunkworks.submersibles;
 
 import com.chunkworks.submersibles.api.Submersibles;
+import com.chunkworks.vanillawheels.ModContent;
+import com.chunkworks.vanillawheels.api.VanillaWheels;
+import java.util.Comparator;
+import java.util.List;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -38,8 +43,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Every game object the protocol registers: the entity type that makes its submarines, the torpedo,
- * the Torpedo Tube and the torpedo item, the component a packed submarine keeps its fit-out in, and
- * the fit-out's menu. The submarine type's own size is a placeholder: a vehicle sizes itself from
+ * the Torpedo Tube and the torpedo item, the component a packed submarine keeps its fit-out in, the
+ * fit-out's menu, and its creative tab. The submarine type's own size is a placeholder: a vehicle sizes itself from
  * its profile, as every Vanilla Wheels vehicle does.
  */
 public final class SubmersiblesContent {
@@ -50,6 +55,7 @@ public final class SubmersiblesContent {
     private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, Submersibles.MOD_ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, Submersibles.MOD_ID);
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, Submersibles.MOD_ID);
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Submersibles.MOD_ID);
 
     /** Every submarine: which one, its Vanilla Wheels profile says; how it dives, its submarine profile. */
     public static final DeferredHolder<EntityType<?>, EntityType<Submarine>> SUBMARINE = ENTITIES.register("submarine",
@@ -93,14 +99,32 @@ public final class SubmersiblesContent {
         COMPONENTS.register(modBus);
         MENUS.register(modBus);
         SOUNDS.register(modBus);
+        TABS.register(modBus);
     }
 
-    /** Vanilla Wheels' own tab, where every vehicle already is: the tube and the torpedo go beside them, and in Combat. */
-    private static final ResourceKey<CreativeModeTab> VANILLA_WHEELS_TAB = ResourceKey.create(Registries.CREATIVE_MODE_TAB,
-            com.chunkworks.vanillawheels.api.VanillaWheels.id("main"));
+    /**
+     * The protocol's own creative tab (Rusty, 2026-10-10: a pane for every mod with recipes): every
+     * submarine and its chassis, then the tube and the torpedo. Vanilla Wheels leaves the submarines
+     * out of its own (its D-0034).
+     */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CREATIVE_TAB = TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.submersibles"))
+            .icon(() -> TORPEDO_ITEM.get().getDefaultInstance())
+            .displayItems((parameters, output) -> {
+                List<ResourceLocation> subs = parameters.holders().lookupOrThrow(VanillaWheels.VEHICLES).listElements()
+                        .map(holder -> holder.key().location())
+                        .filter(id -> Submersibles.submarine(parameters.holders(), id).isPresent())
+                        .sorted(Comparator.comparing(ResourceLocation::toString)).toList();
+                subs.forEach(id -> output.accept(ModContent.vehicleStack(id)));
+                subs.forEach(id -> output.accept(ModContent.chassisStack(id)));
+                output.accept(TORPEDO_TUBE.get());
+                output.accept(TORPEDO_ITEM.get());
+            })
+            .build());
 
+    /** The tube and the torpedo in Combat too. */
     static void buildCreativeTabs(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == VANILLA_WHEELS_TAB || event.getTabKey() == CreativeModeTabs.COMBAT) {
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(TORPEDO_TUBE);
             event.accept(TORPEDO_ITEM);
         }

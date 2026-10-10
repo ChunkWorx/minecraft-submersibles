@@ -1,4 +1,5 @@
 {
+  "itemGroup.submersibles": "Submersibles",
   "item.submersibles.torpedo_tube": "Torpedo Tube",
   "item.submersibles.torpedo": "Torpedo",
   "entity.submersibles.torpedo": "Torpedo",

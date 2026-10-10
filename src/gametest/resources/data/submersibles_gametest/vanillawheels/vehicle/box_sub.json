@@ -80,6 +80,7 @@
   },
   "climb": 0.5,
   "mass": 3.0,
+  "durability": 2.0,
   "fuel": {
     "capacity": 24000
   },

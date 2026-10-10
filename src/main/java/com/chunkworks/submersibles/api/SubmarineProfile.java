@@ -37,8 +37,10 @@ import java.util.Optional;
  * name: {@code engineSpeed} (the thrust a tick at full power), {@code friction} (the share of its
  * speed the propeller's slip costs it a tick), {@code verticalSpeed}, {@code yawSpeed} (degrees a
  * tick), {@code acceleration} (how fast the propeller spools, 1 as written), {@code fuel} (ticks of
- * fuel a working tick burns), {@code durability} (wear is divided by it), {@code stabilizer} (the
- * share of the way its tilt eases a tick) and {@code wind} (the share of a current that pushes it).
+ * fuel a working tick burns), {@code stabilizer} (the share of the way its tilt eases a tick) and
+ * {@code wind} (the share of a current that pushes it). Its durability is its Vanilla Wheels
+ * profile's (that protocol's D-0034, here until 1.1.0), which a fitted upgrade's {@code durability}
+ * scales by Immersive Aircraft's rule.
  * The rest is fixed by the hull: its own drag, how it goes astern, its spool, its buoyancy, its
  * draft, its tilt; its {@code hull} of boxes, which meets the world in every direction (Vanilla
  * Wheels' D-0031); its propellers, which spin; how many upgrades and where the torpedo tubes'
@@ -54,7 +56,7 @@ public record SubmarineProfile(Properties properties, double hullDrag, double re
 
     /** The stats an upgrade scales, by Immersive Aircraft's names (D-0002). */
     public record Properties(double engineSpeed, double friction, double verticalSpeed, double yawSpeed, double acceleration,
-                             double fuel, double durability, double stabilizer, double wind) {
+                             double fuel, double stabilizer, double wind) {
         public static final Codec<Properties> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.doubleRange(0.0005, 1.0).fieldOf(Fitting.ENGINE_SPEED).forGetter(Properties::engineSpeed),
                 Codec.doubleRange(0.0, 0.5).fieldOf(Fitting.FRICTION).forGetter(Properties::friction),
@@ -62,7 +64,6 @@ public record SubmarineProfile(Properties properties, double hullDrag, double re
                 Codec.doubleRange(0.1, 20.0).optionalFieldOf(Fitting.YAW_SPEED, 2.5).forGetter(Properties::yawSpeed),
                 Codec.doubleRange(0.1, 10.0).optionalFieldOf(Fitting.ACCELERATION, 1.0).forGetter(Properties::acceleration),
                 Codec.doubleRange(0.0, 10.0).optionalFieldOf(Fitting.FUEL, 1.0).forGetter(Properties::fuel),
-                Codec.doubleRange(0.1, 20.0).optionalFieldOf(Fitting.DURABILITY, 1.0).forGetter(Properties::durability),
                 Codec.doubleRange(0.01, 1.0).optionalFieldOf(Fitting.STABILIZER, 0.1).forGetter(Properties::stabilizer),
                 Codec.doubleRange(0.0, 2.0).optionalFieldOf(Fitting.WIND, 1.0).forGetter(Properties::wind)
         ).apply(i, Properties::new));
@@ -159,11 +160,6 @@ public record SubmarineProfile(Properties properties, double hullDrag, double re
     /** effects: returns the ticks of fuel a working tick burns with {@code f} fitted (Vanilla Wheels' fuel rate) */
     public double fuelRate(Fitting f) {
         return Math.max(0.0, f.get(Fitting.FUEL, properties.fuel()));
-    }
-
-    /** effects: returns what wear is divided by with {@code f} fitted: its durability, never under a tenth */
-    public double durability(Fitting f) {
-        return Math.max(0.1, f.get(Fitting.DURABILITY, properties.durability()));
     }
 
     /** effects: returns the hull's boxes in blocks in {@code p}'s body frame, mirrored and scaled as its mesh is */

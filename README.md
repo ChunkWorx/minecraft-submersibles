@@ -11,7 +11,7 @@ repair, and the Mechanic Lift) that dives. This mod owns:
 
 Submarine mods ship data and assets only.
 
-**1.0.0** is released (pack 1.78.0). **1.1.0** (unreleased) needs Vanilla Wheels 1.14.0 (its
+**1.0.0** is released (pack 1.78.0). **1.1.0** (released, pack 1.82.0) needs Vanilla Wheels 1.14.0 (its
 D-0031: the hull, the crash judging and the up/down/get-out keys a body that moves in three
 dimensions shares; its D-0034: a profile's durability).
 

@@ -21,7 +21,10 @@ is `knowledge/sources/nfx-handoff-2026-10-07.md`; the approved plan is
 `~/.claude/plans/peppy-scribbling-lollipop.md`. Decisions: D-0001 (diving), D-0002 (the fit-out),
 D-0003 (torpedoes).
 
-## 1.1.0 — built and gated 2026-10-10, unreleased (durability is Vanilla Wheels'; its own tab)
+## 1.1.0 — released 2026-10-11 in pack 1.82.0 (durability is Vanilla Wheels'; its own tab)
+
+Released on Rusty's go ("Release the 2026-10-10 batch and Survivalist Armor 0.2.0. This is my go."), tag `v1.1.0` at `12eea08`, the release gate (2026-10-11, `clean build --no-build-cache`) green again on that commit; sha1 `e5b55673` on GitHub and on the server (the server repo's `knowledge/releases/pack-1.82.0.md`). Not yet seen in play on the box.
+
 
 - A submarine's durability is its Vanilla Wheels profile's `durability` (that protocol's D-0034),
   scaled by the fit-out as before (`Submarine.durability()` overrides the hook); the `properties`

@@ -166,4 +166,4 @@ Art and test assets: `uv run --no-project python devtools/art/build.py`.
 
 ## Licence
 
-AGPL-3.0-or-later. Copyright 2026 Rusty Shackleford and nfx.
+AGPL-3.0-or-later. Copyright 2026 Chunkworks.

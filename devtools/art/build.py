@@ -8,7 +8,7 @@ Run from the repository root:
     uv run --no-project --with numpy python devtools/art/build.py sounds
 
 Everything it writes is committed; this script is the source of truth for those files. All
-original work. Copyright 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later.
+original work. Copyright 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later.
 """
 from __future__ import annotations
 

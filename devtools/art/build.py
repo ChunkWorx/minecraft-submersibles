@@ -406,7 +406,7 @@ def sounds() -> None:
     """The torpedo's launch: see devtools/art/sounds/SOURCES.md. Needs ffmpeg and numpy (`--with numpy`)."""
     import numpy as np
     sys.path.insert(0, str(ROOT.parent / "tools/sound"))
-    import cutlib  # noqa: E402  (the shared cutter: minecraft mods/tools/sound)
+    import cutlib  # noqa: E402  (the shared cutter: chunkworx/tools/sound)
     # One underwater whoosh from 0.3 s before its peak, so it starts hard and goes away: 15 ms in, 120 ms out.
     x = cutlib.cut(SOUND_SRC / "336469-underwater-torpedo-pass-bys.ogg", 13.28, 14.18)
     n_in, n_out = int(0.015 * cutlib.RATE), int(0.12 * cutlib.RATE)
